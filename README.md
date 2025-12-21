@@ -93,16 +93,22 @@ Great for finding expensive cards you forgot about!
 
 ### Finding Missing Cards
 
-Find cards from your cubes that you don't own yet (combines both collections):
+Find cards from your cubes that you don't own yet:
 
 ```bash
-./missing-cards/missing-cards "Collection1.csv" "Collection2.csv" "cube1,cube2,cube3"
+./missing-cards/missing-cards -collections "Collection1.csv,Collection2.csv,Collection3.csv" -cubes "cube1,cube2" -format text
 ```
 
-This creates:
-- Per-cube files: `{cubeID}_missing_manabox.csv` and `{cubeID}_missing_deckbox.csv`
-- Combined files: `all_cubes_missing_manabox.csv` and `all_cubes_missing_deckbox.csv`
-- Duplicates are automatically removed in combined files
+#### Flags
+
+- `-collections` (required): Comma-separated list of collection CSV paths
+- `-cubes` (required): Comma-separated list of CubeCobra URLs or cube IDs
+- `-format` (optional): Output format - `text`, `manabox`, or `deckbox` (default: `text`)
+
+#### Output
+
+- Per-cube files: `{cubeID}_missing.txt` (or `.csv` for manabox/deckbox formats)
+- Combined file: `all_cubes_missing.txt` with deduplicated cards across all cubes
 
 ### Converting to Deckbox Format
 
@@ -153,10 +159,10 @@ Ready-to-import Deckbox CSV files:
 Text files listing cards that couldn't be priced on Scryfall:
 - `{collection}_no_price.txt`
 
-### Missing Cards (`output/missing_cards/`)
+### Missing Cards (current directory)
 Shopping lists for cards you don't own:
-- `per_cube/` - Individual files for each cube
-- `combined/` - Deduplicated list across all cubes
+- `{cubeID}_missing.txt` - Per-cube missing cards
+- `all_cubes_missing.txt` - Deduplicated list across all cubes
 
 All CSV files are sorted by:
 1. **Price** (highest first)
