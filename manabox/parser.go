@@ -65,7 +65,7 @@ func ParseCSV(filename string) ([]types.Card, error) {
 
 		// Parse boolean Foil field
 		foilStr := getValue(record, colMap, "Foil")
-		card.Foil = strings.ToLower(foilStr) == "true" || foilStr == "1"
+		card.Foil = strings.ToLower(foilStr) == "true" || foilStr == "1" || strings.ToLower(foilStr) == "foil"
 
 		// Parse integer Quantity field
 		if qtyStr := getValue(record, colMap, "Quantity"); qtyStr != "" {

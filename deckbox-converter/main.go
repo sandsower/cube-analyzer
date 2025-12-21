@@ -58,8 +58,8 @@ func convertToDeckbox(inputFile, outputFile string) error {
 	writer := csv.NewWriter(outFile)
 	defer writer.Flush()
 
-	// Check if this is a $1min file (should mark for tradelist)
-	isTradelistFile := strings.Contains(inputFile, "$1min")
+	// Check if this is a $1min file or has "deckbox" in the name (should mark for tradelist)
+	isTradelistFile := strings.Contains(inputFile, "$1min") || strings.Contains(strings.ToLower(inputFile), "deckbox")
 
 	// Map column names to indices
 	header := records[0]
@@ -96,14 +96,29 @@ func convertToDeckbox(inputFile, outputFile string) error {
 
 		name := getValue(record, colMap, "Name")
 		quantity := getValue(record, colMap, "Quantity")
+
+		// Try both analysis format and ManaBox format column names
 		setCode := getValue(record, colMap, "Set Code")
+		if setCode == "" {
+			setCode = getValue(record, colMap, "Set code")
+		}
+
 		collectorNum := getValue(record, colMap, "Collector Number")
+		if collectorNum == "" {
+			collectorNum = getValue(record, colMap, "Collector number")
+		}
+
 		foil := getValue(record, colMap, "Foil")
+
+		// Try to get price from different possible columns
 		price := getValue(record, colMap, "Price")
+		if price == "" {
+			price = getValue(record, colMap, "Purchase price")
+		}
 
 		// Convert foil to deckbox format
 		foilVal := ""
-		if strings.ToLower(foil) == "true" {
+		if strings.ToLower(foil) == "true" || strings.ToLower(foil) == "foil" {
 			foilVal = "foil"
 		}
 
